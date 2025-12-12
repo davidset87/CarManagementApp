@@ -1,0 +1,47 @@
+﻿@model Car
+
+@{
+    ViewData["Title"] = "Car Details";
+}
+
+<h2>Car Details</h2>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Model)</dt>
+        <dd class="col-sm-9">@Model.Model</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Manufacturer)</dt>
+        <dd class="col-sm-9">@Model.Manufacturer?.Name</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EngineCapacity)</dt>
+        <dd class="col-sm-9">@Model.EngineCapacity L</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.HorsePower)</dt>
+        <dd class="col-sm-9">@Model.HorsePower HP</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EngineType)</dt>
+        <dd class="col-sm-9">@Model.EngineType</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LicensePlate)</dt>
+        <dd class="col-sm-9">@Model.LicensePlate</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Owner)</dt>
+        <dd class="col-sm-9">@Model.Owner</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Priority)</dt>
+        <dd class="col-sm-9">@Model.Priority.GetDisplayName()</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Created)</dt>
+        <dd class="col-sm-9">@Model.Created.ToString("yyyy-MM-dd HH:mm")</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

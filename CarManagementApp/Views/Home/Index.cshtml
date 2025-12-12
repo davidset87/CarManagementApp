@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Car Management App</h1>
+    <p>Manage your cars and manufacturers efficiently.</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Cars Management</h5>
+                    <p class="card-text">View, add, edit, and delete cars in your database.</p>
+                    <a asp-controller="Car" asp-action="Index" class="btn btn-primary">Go to Cars</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manufacturers Management</h5>
+                    <p class="card-text">Manage car manufacturers and their information.</p>
+                    <a asp-controller="Manufacturer" asp-action="Index" class="btn btn-primary">Go to Manufacturers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">API Demo</h5>
+                    <p class="card-text">Test the REST API for cars management.</p>
+                    <a asp-controller="Home" asp-action="ApiDemo" class="btn btn-success">Go to API Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

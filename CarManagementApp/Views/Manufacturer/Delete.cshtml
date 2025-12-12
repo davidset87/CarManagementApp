@@ -1,0 +1,39 @@
+﻿@model Manufacturer
+
+@{
+    ViewData["Title"] = "Delete Manufacturer";
+}
+
+<h2>Delete Manufacturer</h2>
+
+<h3>Are you sure you want to delete this manufacturer?</h3>
+<p class="text-danger"><strong>Warning:</strong> This will also delete all cars from this manufacturer!</p>
+
+<div>
+    <h4>Manufacturer Information</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Name:</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        
+        <dt class="col-sm-3">Tax ID:</dt>
+        <dd class="col-sm-9">@Model.TaxId</dd>
+        
+        <dt class="col-sm-3">Registration Number:</dt>
+        <dd class="col-sm-9">@Model.RegistrationNumber</dd>
+        
+        <dt class="col-sm-3">City:</dt>
+        <dd class="col-sm-9">@Model.Address?.City</dd>
+        
+        <dt class="col-sm-3">Number of Cars:</dt>
+        <dd class="col-sm-9">@Model.Cars.Count</dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

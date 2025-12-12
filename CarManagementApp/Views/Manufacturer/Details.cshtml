@@ -1,0 +1,72 @@
+﻿@model Manufacturer
+
+@{
+    ViewData["Title"] = "Manufacturer Details";
+}
+
+<h2>Manufacturer Details</h2>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID:</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+        
+        <dt class="col-sm-3">Name:</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        
+        <dt class="col-sm-3">Tax ID:</dt>
+        <dd class="col-sm-9">@Model.TaxId</dd>
+        
+        <dt class="col-sm-3">Registration Number:</dt>
+        <dd class="col-sm-9">@Model.RegistrationNumber</dd>
+        
+        <h4 class="mt-4">Address</h4>
+        
+        <dt class="col-sm-3">City:</dt>
+        <dd class="col-sm-9">@Model.Address?.City</dd>
+        
+        <dt class="col-sm-3">Street:</dt>
+        <dd class="col-sm-9">@Model.Address?.Street</dd>
+        
+        <dt class="col-sm-3">Postal Code:</dt>
+        <dd class="col-sm-9">@Model.Address?.PostalCode</dd>
+        
+        <dt class="col-sm-3">Region:</dt>
+        <dd class="col-sm-9">@Model.Address?.Region</dd>
+        
+        <dt class="col-sm-3">Number of Cars:</dt>
+        <dd class="col-sm-9">@Model.Cars.Count</dd>
+    </dl>
+    
+    @if (Model.Cars.Any())
+    {
+        <h4>Cars from this Manufacturer</h4>
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Engine</th>
+                    <th>Owner</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var car in Model.Cars)
+                {
+                    <tr>
+                        <td>@car.Model</td>
+                        <td>@car.EngineCapacity L / @car.HorsePower HP</td>
+                        <td>@car.Owner</td>
+                        <td>@car.Created.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
